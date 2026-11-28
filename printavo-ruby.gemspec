@@ -42,6 +42,7 @@ Gem::Specification.new do |spec|
   spec.add_dependency 'faraday-retry', '~> 2.0'
   spec.add_dependency 'thor',          '~> 1.0'
 
+  spec.add_development_dependency 'bundler-audit'
   spec.add_development_dependency 'faker',               '~> 3.0'
   spec.add_development_dependency 'guard',               '~> 2.0'
   spec.add_development_dependency 'guard-rspec',         '~> 4.0'
