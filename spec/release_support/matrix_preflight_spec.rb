@@ -17,9 +17,10 @@ RSpec.describe 'local Ruby matrix preflight' do
         #!/usr/bin/env sh
         [ "$2" != "ruby@4.1.0" ]
       SH
-      mise.flush
-      File.chmod(0o700, mise.path)
-      env = { 'MISE_BIN' => mise.path, 'PRINTAVO_REQUIRE_FULL_RUBY_MATRIX' => strict ? '1' : nil }
+      mise_path = mise.path
+      File.chmod(0o700, mise_path)
+      mise.close
+      env = { 'MISE_BIN' => mise_path, 'PRINTAVO_REQUIRE_FULL_RUBY_MATRIX' => strict ? '1' : nil }
 
       Open3.capture3(env, File.join(root, 'bin', command))
     end
@@ -27,10 +28,11 @@ RSpec.describe 'local Ruby matrix preflight' do
 
   %w[spec lint].each do |command|
     it "fails strict #{command} when a Ruby lane is unavailable" do
-      _output, error, result = run_matrix(command, strict: true)
+      output, error, result = run_matrix(command, strict: true)
 
       expect(result).not_to be_success
       expect(error).to include('release validation requires Ruby 4.1.0')
+      expect(output.scan(/^  Ruby ([\d.]+) +✓ pass$/).flatten).to eq(%w[4.0.2 3.4.11 3.3.11])
     end
 
     it "allows a development #{command} run to skip an unavailable Ruby" do
@@ -38,6 +40,7 @@ RSpec.describe 'local Ruby matrix preflight' do
 
       expect(result).to be_success
       expect(output).to include('ruby 4.1.0 not installed')
+      expect(output.scan(/^  Ruby ([\d.]+) +✓ pass$/).flatten).to eq(%w[4.0.2 3.4.11 3.3.11])
     end
   end
 end
