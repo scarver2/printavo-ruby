@@ -11,6 +11,7 @@ guard = Printavo::ReleaseSupport::Guard.new(version: Printavo::VERSION, reposito
 begin
   case ARGV.fetch(0)
   when 'check'
+    ENV['PRINTAVO_REQUIRE_FULL_RUBY_MATRIX'] = '1'
     check = Printavo::ReleaseSupport::LocalCheck.new(
       guard: guard,
       commands: %w[spec lint package].map { |command| File.join(root, 'bin', command) }

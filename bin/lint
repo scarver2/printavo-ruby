@@ -61,7 +61,7 @@ if [[ ${#VERSIONS[@]} -eq 0 ]]; then
 fi
 
 # ── Locate mise ────────────────────────────────────────────────────────────
-MISE="${HOME}/.local/bin/mise"
+MISE="${MISE_BIN:-${HOME}/.local/bin/mise}"
 [[ -x "$MISE" ]] || MISE=$(command -v mise 2>/dev/null || true)
 
 if [[ -z "$MISE" ]]; then
@@ -88,7 +88,12 @@ for version in "${VERSIONS[@]}"; do
   if ! "$MISE" exec "ruby@${version}" -- ruby --version &>/dev/null 2>&1; then
     printf '%b  skipped%b — ruby %s not installed\n' "$YELLOW" "$RESET" "$version"
     printf '           run: mise install ruby@%s\n\n' "$version"
-    record "$version" "skip"
+    if [[ "${PRINTAVO_REQUIRE_FULL_RUBY_MATRIX:-0}" == 1 ]]; then
+      printf '           release validation requires Ruby %s\n' "$version" >&2
+      record "$version" "fail"
+    else
+      record "$version" "skip"
+    fi
     continue
   fi
 
