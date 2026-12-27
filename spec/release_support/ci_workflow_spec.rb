@@ -21,6 +21,20 @@ RSpec.describe 'CI workflow' do
     expect(ci_minors).to match_array(mise_minors)
   end
 
+  it 'selects the pinned Bundler only for Ruby 4.1.0' do
+    expect(workflow).to include("bundler: ${{ matrix.ruby == '4.1.0' && '4.1.4' || 'Gemfile.lock' }}")
+  end
+
+  it 'exports the same Bundler to Ruby 4.1.0 subprocesses' do
+    export_step = [
+      '      - name: Keep subprocesses on the Ruby 4.1 toolchain',
+      "        if: matrix.ruby == '4.1.0'",
+      '        run: echo \'BUNDLE_VERSION=4.1.4\' >> "$GITHUB_ENV"'
+    ].join("\n")
+
+    expect(workflow).to include(export_step)
+  end
+
   it 'uses the canonical project commands and treats every matrix entry as required' do
     expect(workflow).to include('run: bin/spec --current', 'run: bin/lint --current')
     expect(workflow).not_to include('continue-on-error')
