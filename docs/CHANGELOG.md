@@ -36,6 +36,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   gem development, testing, and human-authorized release work.
 - Ruby 3.4 coverage in both the GitHub Actions and canonical local `mise`
   verification matrices.
+- Exact Ruby 4.1.0 qualification in CI with Bundler 4.1.4, and Ruby 4.1.0 as
+  the default for local development via `mise`.
 
 ### Fixed
 - Batch mutation documents now use Printavo's operation-specific create and
