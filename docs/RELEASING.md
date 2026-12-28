@@ -29,7 +29,10 @@ bin/release-check
 - `HEAD` equals the current `origin/master` commit;
 - `Printavo::VERSION` is a stable `MAJOR.MINOR.PATCH` version;
 - the matching `vMAJOR.MINOR.PATCH` tag is unused locally and remotely; and
-- the multi-Ruby specs, lint checks, and isolated package verification pass.
+- every Ruby version in `.mise.toml` is available and passes specs and lint;
+- isolated package verification passes.
+
+Install the local interpreter matrix with `mise install` before running this check.
 
 The command is a dry run. It never creates a tag or publishes a gem.
 
