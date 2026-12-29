@@ -56,5 +56,5 @@ Gem::Specification.new do |spec|
   spec.add_development_dependency 'simplecov',           '~> 0.22'
   spec.add_development_dependency 'simplecov-lcov',      '~> 0.8'
   spec.add_development_dependency 'vcr',                 '~> 6.0'
-  spec.add_development_dependency 'webmock',             '~> 3.0'
+  spec.add_development_dependency 'webmock',             '~> 6.0'
 end
